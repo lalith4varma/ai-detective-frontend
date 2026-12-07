@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Light "case file" theme: white paper, dark ink, indigo accent.
+   Colours come from Tailwind's built-in palette (stone, indigo, amber, red). */
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-slide-in: slide-in 0.25s ease-out;
+  --animate-pop-in: pop-in 0.2s ease-out;
+  --animate-stamp: stamp 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes stamp {
+    from { opacity: 0; transform: rotate(-8deg) scale(1.8); }
+    to { opacity: 1; transform: rotate(-8deg) scale(1); }
+  }
+}
+
+body {
+  background: #ffffff;
+  color: #1c1917; /* stone-900 */
+}
+
+/* Respect users who turn off animations in their OS settings. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
